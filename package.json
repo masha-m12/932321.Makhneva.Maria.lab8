@@ -1,0 +1,25 @@
+{
+  "name": "932321.makhneva.maria.lab8",
+  "version": "1.0.0",
+  "description": "",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/masha-m12/932321.Makhneva.Maria.lab8.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/masha-m12/932321.Makhneva.Maria.lab8/issues"
+  },
+  "homepage": "https://github.com/masha-m12/932321.Makhneva.Maria.lab8#readme",
+  "dependencies": {
+    "express": "^5.3.0",
+    "sqlite3": "^6.0.1"
+  }
+}
