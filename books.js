@@ -59,7 +59,7 @@ function updateBook(id, bookData, callback) {
 }
 
 function deleteBook(id, callback) {
-    databas.run(`DELETE FROM books WHERE id = ?`, [id], function (err) {
+    database.run(`DELETE FROM books WHERE id = ?`, [id], function (err) {
     if (err) {
         return callback(err);
     }
