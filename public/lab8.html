@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Библиотека книг</title>
+</head>
+<body>
+    <header>
+        <h1>Библиотека книг</h1>
+    </header>
+
+    <main>
+        <section class="filters">
+            <input type="text" id="search-input" placeholder="Поиск по названию или автору" aria-label="Поиск книг">
+            <select id="status-filter" aria-label="Фильтр по статусу">
+                <option value="">Все статусы</option>
+                <option value="available">В наличии</option>
+                <option value="borrowed">На руках</option>
+                <option value="reserved">Резерв</option>
+            </select>
+            <button id="add-book-btn">Добавить книгу</button>
+        </section>
+
+        <section>
+            <table aria-label="Список книг">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Название</th>
+                        <th>Автор</th>
+                        <th>ISBN</th>
+                        <th>Статус</th>
+                        <th>Дата возврата</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody id="books-tbody"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <div id="book-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-content">
+            <h2 id="modal-title">Добавить книгу</h2>
+            <form id="book-form">
+                <input type="hidden" id="book-id">
+                <label for="book-title">Название</label>
+                <input type="text" id="book-title" required>
+
+                <label for="book-author">Автор</label>
+                <input type="text" id="book-author" required>
+
+                <label for="book-isbn">ISBN</label>
+                <input type="text" id="book-isbn" required>
+
+                <label for="book-status">Статус</label>
+                <select id="book-status">
+                    <option value="available">В наличии</option>
+                    <option value="borrowed">На руках</option>
+                    <option value="reserved">Резерв</option>
+                </select>
+
+                <label for="book-due-date">Дата возврата</label>
+                <input type="date" id="book-due-date">
+
+                <div class="modal-actions">
+                    <button type="submit">Сохранить</button>
+                    <button type="button" id="cancel-modal">Отмена</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="borrow-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="borrow-title">
+        <div class="modal-content">
+            <h2 id="borrow-title">Выдать книгу</h2>
+            <form id="borrow-form">
+                <input type="hidden" id="borrow-book-id">
+                <label for="borrower-select">Читатель</label>
+                <select id="borrower-select" required></select>
+
+                <label for="borrow-due-date">Дата возврата</label>
+                <input type="date" id="borrow-due-date" required>
+
+                <div class="modal-actions">
+                    <button type="submit">Выдать</button>
+                    <button type="button" id="cancel-borrow">Отмена</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
