@@ -145,3 +145,75 @@ tr:hover {
     color: #a4133c;
     font-weight: bold;
 }
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(50, 6, 82, 0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background-color: var(--accent-color);
+    border: 2px solid var(--main-color);
+    padding: 20px;
+    width: 100%;
+    max-width: 480px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.modal-content label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.modal-content input, .modal-content select {
+    width: 100%;
+    padding: 8px 10px;
+    margin-bottom: 12px;
+    border: 2px solid var(--main-color);
+    font-size: 14px;
+    color: var(--main-color);
+    background-color: var(--accent-color);
+    font-family: inherit;
+}
+
+.modal-content input:focus, .modal-content select:focus {
+    outline: 2px solid var(--main-color);
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 10px;
+}
+
+@media (max-width: 600px) {
+    .filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .filters input, .filters select, .filters button {
+        width: 100%;
+    }
+    table {
+        font-size: 13px;
+    }
+    th, td {
+        padding: 6px 8px;
+    }
+}
