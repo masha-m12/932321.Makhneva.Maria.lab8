@@ -69,7 +69,38 @@ npm start
 
 **Читатели**  
 - `GET /api/borrowers` — список читателей  
-- `POST /api/borrowers` — добавить читателя (body: `full_name`, `contact`)  
+- `POST /api/borrowers` — добавить читателя (body: `full_name`, `contact`)
+
+### Примеры запросов  
+
+1. Создать книгу  
+```bash  
+curl -X POST http://localhost:3000/api/books \  
+-H "Content-Type: application/json" \  
+-d '{"title":"Война и мир","author":"Лев Толстой","isbn":"123"}'  
+```  
+
+2. Получить все книги  
+```bash  
+curl http://localhost:3000/api/books  
+```  
+
+3. Фильтр по статусу  
+```bash  
+curl "http://localhost:3000/api/books?status=available"   
+```  
+
+4. Поиск по автору  
+```bash  
+curl "http://localhost:3000/api/books?search=Толстой"  
+```  
+
+5. Создать читателя  
+```bash  
+curl -X POST http://localhost:3000/api/borrowers \  
+-H "Content-Type: application/json" \  
+-d '{"full_name":"Иван Иванов","contact":"ivan@mail.ru"}'  
+```  
 
 ### Граничные случаи и обработка ошибок  
 
