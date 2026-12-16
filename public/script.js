@@ -13,6 +13,7 @@ const borrowBookIdInput = document.getElementById('borrow-book-id');
 const borrowerSelect = document.getElementById('borrower-select');
 const borrowDueDateInput = document.getElementById('borrow-due-date');
 const cancelBorrowBtn = document.getElementById('cancel-borrow');
+const addBorrowerBtn = document.getElementById('add-borrower-btn');
 
 async function fetchBooks() {
     const params = new URLSearchParams();
@@ -228,6 +229,32 @@ async function returnBook(id) {
     }
     fetchBooks();
 }
+
+addBorrowerBtn.addEventListener('click', async () => {
+    const fullName = prompt("Введите ФИО читателя:");
+    if (!fullName || !fullName.trim()) {
+        return;
+    }
+
+    const contact = prompt("Введите контакт (телефон или email):");
+    if (!contact || !contact.trim()) {
+        return;
+    }
+
+    const res = await fetch(`${API}/borrowers`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ full_name: fullName.trim(), contact: contact.trim() })
+    });
+
+    if (!res.ok) {
+        const err = await res.json();
+        alert(err.error || "Ошибка добавления читателя");
+        return;
+    }
+
+    alert("Читатель успешно добавлен!");
+});
 
 searchInput.addEventListener('input', fetchBooks);
 statusFilter.addEventListener('change', fetchBooks);
