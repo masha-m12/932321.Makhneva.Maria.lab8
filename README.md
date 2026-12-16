@@ -111,4 +111,15 @@ curl -X POST http://localhost:3000/api/borrowers \
 - **Некорректная дата:** `isValidISODate` → `400` «Некорректный формат даты».  
 - **Пустые обязательные поля:** проверка в `app.js` → `400` «Поля ... обязательны».  
 
+## Скриншоты
+
+**Начальная форма**  
+![Начальная форма](pictures/initial_form.png)  
+
+**Фильтрация книг**
+![Фильтрация](pictures/filtration.png)  
+
+**Книги с разными статусами**  
+![Разные статусы](pictures/different_statuses.png)  
+
 **Инструменты:** Node.js, Express, SQLite, HTML5, CSS3, JavaScript, DevTools, npm, терминал.  
